@@ -1,40 +1,54 @@
 /* Tools catalogue: what opens when a card in the "Tools catalogue" section is clicked.
    status: "available" = downloadable (needs file + size), "included" = part of an installer listed above it,
-   "soon" = listed as coming soon. Optional img / imgAlt = screenshot shown under the description.
+   "soon" = listed as coming soon. Optional img / imgAlt (one screenshot) or imgs: [{src, alt}, ...] (several),
+   shown under the description.
    To release a tool: put its zip in assets/downloads/, set status "available", add file, size, version, req, includes. */
 window.TOOLS = {
   navisworks: {
     title: 'Navisworks plugins',
-    intro: 'Add-ins for Autodesk Navisworks Manage (Clash Detective), written in C# with AI-assisted development (Claude). All three come in one installer, Faruk BIM Tools.',
+    intro: 'Add-ins for Autodesk Navisworks Manage (Clash Detective), written in C# with AI-assisted development (Claude). All four come in one installer, Faruk BIM Tools.',
     items: [
       {
         name: 'Faruk BIM Tools',
-        version: '1.0.0',
+        version: '1.4.2',
         status: 'available',
-        desc: 'One installer for all three Navisworks tools below. Setup lists the Navisworks versions found on your PC and installs the tools in Autodesk\'s standard plugin folder; they appear in the Tool Add-ins tab. Upgrading means running the newer setup, and it can be removed from Windows Settings > Apps. The tools run only on your PC: no internet connection, nothing is sent anywhere.',
+        desc: 'One installer for the four Navisworks tools below. Setup lists the Navisworks versions found on your PC and installs the tools in Autodesk\'s standard plugin folder; they appear in the Tool Add-ins tab. Upgrading means running the newer setup over the old one, and it can be removed from Windows Settings > Apps. The tools run only on your PC: no internet connection, nothing is sent anywhere.',
         steps: [
-          'Close Navisworks and run FarukBIMTools_Setup_v1.0.0.exe (it asks for administrator rights, as it installs for all users of the PC).',
+          'Close Navisworks and run FarukBIMTools_Setup_v1.4.2.exe (it asks for administrator rights, as it installs for all users of the PC).',
           'Accept the terms of use and tick the Navisworks versions to install for; the versions found on your PC are ticked for you.',
-          'Start Navisworks. The Tool Add-ins tab now has four buttons: Faruk ClashReport 6000inator, Group Existing Clashes, Clash Status Export and Clash Status Import. Hover over a button to see what it does.',
-          'To upgrade, run the newer setup over the old one. To remove, use Windows Settings > Apps > Faruk BIM Tools > Uninstall; your reports and models are not touched.'
+          'Start Navisworks. The tools are in the Tool Add-ins tab (no tab? right-click the ribbon > Show Tabs > Tool Add-ins). Hover over a button to see what it does.',
+          'To upgrade, run the newer setup; it replaces the old version. To remove, use Windows Settings > Apps > Faruk BIM Tools > Uninstall; your reports and models are not touched.'
         ],
-        req: 'Navisworks Manage 2023, 2025 or 2026 (64-bit), Windows 10 or 11, administrator rights to install. The setup is not code-signed, so Windows SmartScreen may ask you to confirm (More info > Run anyway).',
+        req: 'Navisworks Manage 2020 to 2026 (64-bit), Windows 10 or 11, .NET Framework 4.8, administrator rights to install. In Navisworks 2020 to 2022 the report and workbook have no clash pictures (those versions have no API for them). Excel 2016 or newer, Microsoft 365 or Excel Online for the review workbook. Not for Navisworks Simulate or Freedom. The setup is not code-signed, so Windows SmartScreen may ask you to confirm (More info > Run anyway).',
         includes: 'Setup (.exe) with its SHA-256 checksum, README, terms of use and third-party notices',
-        file: 'assets/downloads/FarukBIMTools_v1.0.0.zip',
+        file: 'assets/downloads/FarukBIMTools_v1.4.2.zip',
         size: '1.6 MB'
       },
       {
         name: 'Faruk ClashReport 6000inator',
         status: 'included',
-        desc: 'Exports Clash Detective results as an HTML report with a picture per clash, plus a CSV for Excel, organised by clash test and clash group. Each clash shows its name, status, distance, location, description, assignee, comments, source files and selection-tree paths, and the Revit Element ID of the instance itself (not the nested-family ID of the standard report), so Select by ID in Revit finds it. You choose which tests and statuses to export; very large exports pause safely and continue in the next session. Reads only, never changes the model.',
+        desc: 'Exports Clash Detective results as an HTML report with a picture per clash and/or an Excel workbook (a CSV-only export is still there for very large jobs), organised by clash test and clash group (whose scope). Each clash shows its name, status, distance, location, description, assignee, comments, source files and selection-tree paths, and the Revit Element ID of the instance itself (not the nested-family ID of the standard report), so Select by ID in Revit finds it. Reviewers can work in the report itself: in the HTML they change statuses, clash names and groups and save a reviewed copy; the Excel workbook is made for live review by several people at once on OneDrive, SharePoint or Teams, with editable columns for status, clash name, group, comment, assignee and reviewer, and a live summary by group and status. Reads only, never changes the model.',
         steps: [
           'Click Faruk ClashReport 6000inator in the Tool Add-ins tab.',
-          'In the window (shown below), tick the clash tests and the statuses to export; the counts update as you choose, and the total shows how many clashes will be exported.',
-          'Keep "HTML report with pictures" ticked, or untick it for a CSV only (much faster for thousands of clashes), then choose where to save.',
-          'A progress window runs with Cancel. Open the HTML report in any browser, or the CSV in Excel. If it shows "PICTURES PAUSED", save, reopen Navisworks and run it again with the same choices and file name; finished pictures are kept.'
+          'In the window (first picture below), tick the clash tests and statuses to export; the counts update as you choose.',
+          'Choose what to make: the HTML report with pictures, the Excel workbook for live review, both, or neither for a CSV only (much faster for thousands of clashes). Then choose where to save.',
+          'Share the HTML report, or put the workbook on OneDrive, SharePoint or Teams so everyone edits it at the same time (second picture). Changed cells turn yellow. Bring the reviewed file back into Navisworks with Clash Review Import.',
+          'Very large exports: Navisworks can make about 800 to 900 pictures per session. If the tool shows "PICTURES PAUSED", save, reopen Navisworks and run it again with the same choices and file name; finished pictures are kept.'
         ],
-        img: 'assets/img/clashreport-1.webp',
-        imgAlt: 'Faruk ClashReport 6000inator export window with clash test and status choices (test names blurred)'
+        imgs: [
+          { src: 'assets/img/clashreport-2.webp', alt: 'Faruk ClashReport 6000inator export window: clash tests, statuses and the HTML or Excel choice (clash test names blurred)' },
+          { src: 'assets/img/clashreport-excel-1.webp', alt: 'Review workbook in Excel: one row per clash with picture, status drop-down, distance and element columns (project details blurred)' }
+        ]
+      },
+      {
+        name: 'Clash Review Import',
+        status: 'included',
+        desc: 'Brings a review back into the model: copies the statuses, clash names and groups a reviewer changed in the reviewed HTML report or the review workbook onto the same clashes, and from the workbook also the assignee and each new comment. Only what the reviewer changed is touched; a preview lists every change so you can untick any before applying, Edit > Undo reverses the import, and a log is written next to the file. Clashes are matched by their ID, then by the pair of Revit IDs, then by name, always within the same clash test. Changes the file, so save afterwards to keep it.',
+        steps: [
+          'Open the NWF the report was made from and click Clash Review Import.',
+          'Pick the reviewed HTML (…_reviewed.html) or the review workbook (.xlsx); for a workbook on OneDrive or SharePoint, use the synced copy or download it first.',
+          'Check the preview, untick anything you don\'t want and click Apply. Save the NWF to keep the changes.'
+        ]
       },
       {
         name: 'Group Existing Clashes',
@@ -75,6 +89,25 @@ window.TOOLS = {
         req: 'Revit 2023, 2024 or 2026 (64-bit), Windows 10 or 11, administrator rights to install. The setup is not code-signed: Windows SmartScreen may ask you to confirm, and Revit asks once about an unsigned add-in (choose Always Load).',
         includes: 'Setup (.exe) with its SHA-256 checksum, README, terms of use and third-party notices',
         file: 'assets/downloads/FarukSyncinator6000_v1.0.0.zip',
+        size: '1.6 MB'
+      },
+      {
+        name: 'Faruk Thermal Bridge Checker',
+        version: '0.1.0 (beta)',
+        status: 'available',
+        desc: 'Colours the building envelope in Revit by U-value, so thermal bridges show up in 3D. It finds the outside faces of walls, roofs, floors, exposed structure, doors and windows (also in linked models), and every 0.25 m casts a line inward through each layer until it reaches a conditioned room. From the layer thicknesses and the materials\' thermal conductivity it works out the local U-value, U = 1 / (Rsi + Σ thickness/λ + Rse), and paints it in a 3D view: red and orange are well insulated, blue is a thermal bridge (scale 0.1 to 3.0 W/m²K). At the end it lists the largest bridges and any missing data, and writes a full result file. Your model elements are not changed; it only adds two 3D views and a display style. A design-review aid, not a compliance calculation: the U-values are one-dimensional, point by point, with no 2D or 3D heat flow.',
+        steps: [
+          'Prepare the model: thermal conductivity on the materials (Manage > Materials > Thermal), rooms in every conditioned space, Function = Exterior on external wall and door types, and a U-value on the door and window types. Materials without data get a rough default by name and are listed at the end.',
+          'Close Revit and run FarukThermalBridge_Setup_v0.1.0.exe (administrator rights), accept the terms and tick your Revit versions. Start Revit and choose Always Load if it asks about the unsigned add-in.',
+          'On the Faruk Thermal Bridge tab, click Colour Envelope. A whole building can take 10 to 40 minutes; a progress window shows how far it is and has Cancel.',
+          'The tool opens the 3D view TB_Thermal_Envelope (shown below). Clear Colours removes the colours. Per-model settings (which links take part, unconditioned rooms, point spacing, the U-value that counts as a bridge) are in a JSON file whose path the tool shows.'
+        ],
+        imgs: [
+          { src: 'assets/img/thermalbridge-1.webp', alt: 'Revit 3D view of a single-storey building coloured by U-value: walls and roof red (well insulated), doors, windows and roof openings blue (thermal bridges), with the colour legend (signage blurred)' }
+        ],
+        req: 'Revit 2023 to 2026 (64-bit), Windows 10 or 11, administrator rights to install. Beta: tested in Revit 2023; 2024 to 2026 are built from the same code but not yet tested inside Revit. The setup is not code-signed: Windows SmartScreen may ask you to confirm, and Revit asks once about an unsigned add-in (choose Always Load).',
+        includes: 'Setup (.exe) with its SHA-256 checksum, README, terms of use and third-party notices',
+        file: 'assets/downloads/FarukThermalBridge_v0.1.0.zip',
         size: '1.6 MB'
       }
     ]

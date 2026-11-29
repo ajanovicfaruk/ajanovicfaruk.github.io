@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20261124-4">
+<link rel="stylesheet" href="assets/css/style.css?v=20261129-1">
 <link rel="preload" as="image" href="assets/img/uqda-1-1600.webp" imagesrcset="assets/img/uqda-1-800.webp 800w, assets/img/uqda-1-1600.webp 1600w" imagesizes="(min-width: 900px) 55vw, 100vw">
 
 <script type="application/ld+json">
@@ -335,11 +335,20 @@
       </article>
 
       <article class="tool reveal">
+        <div class="tool__head"><p class="tool__tag">Revit plugin · C# · Revit API · AI-assisted · beta · free download</p><h3>Faruk Thermal Bridge Checker</h3></div>
+        <dl class="tool__spec">
+          <dt>Problem</dt><dd>Thermal bridges in the envelope are hard to see in a model until someone runs a separate energy analysis.</dd>
+          <dt>What it does</dt><dd>Finds the outside faces of the envelope (also in linked models), works out the local U-value every 0.25 m from the layer thicknesses and material conductivities, and colours the envelope in a 3D view: red is well insulated, blue is a thermal bridge. Lists the largest bridges and any missing material data. The model itself is not changed.</dd>
+          <dt>Impact</dt><dd>Weak spots in the envelope become visible during design review, straight from the Revit model. A design aid, not a compliance calculation.</dd>
+        </dl>
+      </article>
+
+      <article class="tool reveal">
         <div class="tool__head"><p class="tool__tag">Navisworks Manage plugin · C# · AI-assisted · free download</p><h3>Faruk ClashReport 6000inator: clash report export</h3></div>
         <dl class="tool__spec">
           <dt>Problem</dt><dd>Navisworks' default clash report is hard to read for reviewers outside the BIM team.</dd>
-          <dt>What it does</dt><dd>Exports an HTML report with a picture per clash, plus a CSV for Excel, organised by clash test and clash group (whose scope). Each clash shows status, distance, location, description, assignee, comments, source files and the Revit Element ID of the instance itself, so Select by ID in Revit finds it. You pick the tests and statuses to export.</dd>
-          <dt>Impact</dt><dd>Built for reviewers and modellers who don't work in Navisworks: they can open the report, check their clashes and act on them without learning the software.</dd>
+          <dt>What it does</dt><dd>Exports an HTML report with a picture per clash and/or an Excel workbook, organised by clash test and clash group (whose scope). Each clash shows status, distance, location, description, assignee, comments, source files and the Revit Element ID of the instance itself, so Select by ID in Revit finds it. You pick the tests and statuses to export. The workbook is made for live review by several people at once on OneDrive, SharePoint or Teams.</dd>
+          <dt>Impact</dt><dd>Built for reviewers and modellers who don't work in Navisworks: they can open the report or the shared workbook, check their clashes, set a status and add a response without learning the software.</dd>
         </dl>
       </article>
 
@@ -358,6 +367,15 @@
           <dt>Problem</dt><dd>Clash statuses agreed in one file, such as approvals in a client's NWD, don't carry into your own NWF.</dd>
           <dt>What it does</dt><dd>Exports clash statuses from the source file to a .tsv, then imports them into your file by matching each clash on its pair of Revit Element IDs, and writes a log of what was matched.</dd>
           <dt>Impact</dt><dd>Approvals are carried over instead of being re-entered clash by clash.</dd>
+        </dl>
+      </article>
+
+      <article class="tool reveal">
+        <div class="tool__head"><p class="tool__tag">Navisworks Manage plugin · C# · AI-assisted · free download</p><h3>Clash Review Import</h3></div>
+        <dl class="tool__spec">
+          <dt>Problem</dt><dd>Reviewers' decisions come back in a report or spreadsheet, and someone has to type every status, response and regrouping back into Navisworks.</dd>
+          <dt>What it does</dt><dd>Reads the reviewed HTML report or the shared Excel workbook and copies what the reviewers changed (status, clash name, group, assignee and new comments) onto the same clashes. A preview lists every change before it is applied, Undo reverses it and a log is written next to the file.</dd>
+          <dt>Impact</dt><dd>Closes the review loop: decisions made outside Navisworks go back into the federated model in one step.</dd>
         </dl>
       </article>
 
@@ -397,15 +415,15 @@
       <article class="dl-card">
         <p class="tool__tag">Revit</p>
         <h4><button class="dl-card__open" type="button" data-tools="revit">Revit plugins</button></h4>
-        <p>Add-ins (C#, Revit API) for worksharing, modelling and documentation workflows.</p>
-        <p class="dl-card__count">Faruk Syncinator 6000 · <strong>free download</strong></p>
+        <p>Add-ins (C#, Revit API) for worksharing and for checking the building envelope for thermal bridges.</p>
+        <p class="dl-card__count">Syncinator 6000 and Thermal Bridge Checker (beta) · <strong>free download</strong></p>
         <button class="btn" type="button" data-tools="revit">View Revit plugins</button>
       </article>
       <article class="dl-card">
         <p class="tool__tag">Navisworks</p>
         <h4><button class="dl-card__open" type="button" data-tools="navisworks">Navisworks plugins</button></h4>
-        <p>Clash reporting, clash grouping and clash-status transfer tools for coordination teams.</p>
-        <p class="dl-card__count">3 plugins in one installer · <strong>free download</strong></p>
+        <p>Clash reporting and live review, review import, clash grouping and clash-status transfer for coordination teams.</p>
+        <p class="dl-card__count">4 tools in one installer · <strong>free download</strong></p>
         <button class="btn" type="button" data-tools="navisworks">View Navisworks plugins</button>
       </article>
       <article class="dl-card">
@@ -591,8 +609,8 @@
   </div>
 </dialog>
 
-<script src="assets/js/tools.js?v=20261124-4" defer></script>
-<script src="assets/js/projects.js?v=20261124-4" defer></script>
-<script src="assets/js/main.js?v=20261124-4" defer></script>
+<script src="assets/js/tools.js?v=20261129-1" defer></script>
+<script src="assets/js/projects.js?v=20261129-1" defer></script>
+<script src="assets/js/main.js?v=20261129-1" defer></script>
 </body>
 </html>

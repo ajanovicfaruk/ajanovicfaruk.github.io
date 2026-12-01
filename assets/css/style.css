@@ -123,7 +123,11 @@ ul, ol, dl { margin: 0; padding: 0; }
 .hero__grid { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: end; }
 .hero__name { font-size: clamp(54px, 9.5vw, 132px); font-weight: 700; letter-spacing: -.045em; line-height: .92; }
 .hero__role { font: 500 clamp(17px, 1.8vw, 21px)/1.4 var(--font-display); margin: 24px 0 16px; }
-.hero__role span { color: var(--ink-3); margin: 0 6px; }
+/* Role line: items wrap whole; the "|" sits in the gap before each item and is clipped at the start of a line */
+.hero__role { overflow: hidden; }
+.hero__role-in { display: flex; flex-wrap: wrap; row-gap: 4px; margin-left: -24px; }
+.hero__role-in > span { position: relative; margin-left: 24px; white-space: nowrap; }
+.hero__role-in > span::before { content: "|"; position: absolute; left: -15px; color: var(--ink-3); }
 .hero__lead { font-size: clamp(18px, 1.7vw, 21px); color: var(--ink-2); max-width: 30em; line-height: 1.5; }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 32px 0 32px; }
 .hero__meta { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; color: var(--ink-3); }

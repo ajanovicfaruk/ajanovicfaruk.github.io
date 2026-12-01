@@ -152,7 +152,7 @@ window.PROJECTS = {
     images: ["pja-1", "pja-2", "pja-3"],
     meta: [
       ["Location", "Dubai, UAE"],
-      ["Role", "BIM Modeler / BIM Coordinator"],
+      ["Role", "Mid-level Architect, drafting and model federation"],
       ["Company", "Studio I, Sarajevo"],
       ["Value", "~AED 3.5bn+ (Fronds A–F)"],
       ["Stages", "SD → DD → IFC"],
@@ -161,7 +161,7 @@ window.PROJECTS = {
     ],
     desc: "One of Dubai's landmark island projects within the Palm masterplan: high-end villas, beachfront residences and community infrastructure requiring precise coordination between international design teams.",
     bullets: [
-      "Model federation and BEP documentation across 2 design teams; met all approvals and deadlines.",
+      "Drafting and model federation across 2 design teams; met all approvals and deadlines.",
       "Coordinated federated models across architecture, structure and MEP teams.",
       "Created and maintained Revit families, templates and parameters to minimise model errors.",
       "Worked with the Dubai-based consultant team on compliance with local codes."

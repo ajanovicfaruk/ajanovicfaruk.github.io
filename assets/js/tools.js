@@ -1,6 +1,6 @@
 /* Tools catalogue: what opens when a card in the "Tools catalogue" section is clicked.
    status: "available" = downloadable (needs file + size), "included" = part of an installer listed above it,
-   "soon" = listed as coming soon. Optional img / imgAlt (one screenshot) or imgs: [{src, alt}, ...] (several),
+   "soon" = listed as coming soon, "dev" = work in progress (no download). Optional img / imgAlt (one screenshot) or imgs: [{src, alt}, ...] (several),
    shown under the description.
    To release a tool: put its zip in assets/downloads/, set status "available", add file, size, version, req, includes. */
 window.TOOLS = {
@@ -37,7 +37,8 @@ window.TOOLS = {
         ],
         imgs: [
           { src: 'assets/img/clashreport-2.webp', alt: 'Faruk ClashReport 6000inator export window: clash tests, statuses and the HTML or Excel choice (clash test names blurred)' },
-          { src: 'assets/img/clashreport-excel-1.webp', alt: 'Review workbook in Excel: one row per clash with picture, status drop-down, distance and element columns (project details blurred)' }
+          { src: 'assets/img/clashreport-excel-summary.webp', alt: 'Review workbook in Excel: summary by group (scope) with the number of clashes and their status per group (clash test names blurred)' },
+          { src: 'assets/img/clashreport-excel-1.webp', alt: 'Review workbook in Excel: one row per clash with picture and the blue columns reviewers edit: clash name, status, move to group, comment, assigned to and reviewed by (project details blurred)' }
         ]
       },
       {
@@ -47,7 +48,11 @@ window.TOOLS = {
         steps: [
           'Open the NWF the report was made from and click Clash Review Import.',
           'Pick the reviewed HTML (…_reviewed.html) or the review workbook (.xlsx); for a workbook on OneDrive or SharePoint, use the synced copy or download it first.',
-          'Check the preview, untick anything you don\'t want and click Apply. Save the NWF to keep the changes.'
+          'Check the preview (first picture below), untick anything you don\'t want and click Apply ticked. A summary shows what was changed and where the log is (second picture). Save the NWF to keep the changes.'
+        ],
+        imgs: [
+          { src: 'assets/img/clashreview-import-1.webp', alt: 'Clash Review Import preview: one clash changed by the reviewer, status Reviewed to Resolved, matched by clash ID (file and test names blurred)' },
+          { src: 'assets/img/clashreview-import-2.webp', alt: 'Clash Review Import finished: statuses changed 1, nothing renamed, moved or skipped, with the Undo and save reminder (log path blurred)' }
         ]
       },
       {
@@ -109,6 +114,14 @@ window.TOOLS = {
         includes: 'Setup (.exe) with its SHA-256 checksum, README, terms of use and third-party notices',
         file: 'assets/downloads/FarukThermalBridge_v0.1.0.zip',
         size: '1.6 MB'
+      },
+      {
+        name: 'Faruk BIM Tools: BOQ Item (5D)',
+        status: 'dev',
+        desc: 'Work in progress, about half done; not yet available to download. Links the Revit model to the bill of quantities. It lists the family types in scope with their element count and model BOQ description, and lets you assign each type to a BOQ system from a preset list (loaded from an Excel system list), so an element counts where it belongs in the BOQ, not where Revit puts it: a ceiling bulkhead modelled as a wall, for example, goes to the ceiling system. It then numbers every type as FacilityCode.Discipline.BOQ_Code.Sequence, with the sequence restarting at 01 in each system; a preview shows the new codes in green before anything changes, and types without a system are left as they are. The schedule exports straight from Revit to Excel with a summary and the quantities in each item\'s own unit, for example square metres for tiles and cubic metres for columns, which a single Revit schedule cannot mix.',
+        imgs: [
+          { src: 'assets/img/boq-item-1.webp', alt: 'BOQ Item window in Revit: facility code and discipline, preset systems per family type, element counts and the new BOQ_Item codes in green (project, family and type names blurred)' }
+        ]
       }
     ]
   }

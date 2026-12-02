@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20261201-3">
+<link rel="stylesheet" href="assets/css/style.css?v=20261202-1">
 <link rel="preload" as="image" href="assets/img/uqda-1-1600.webp" imagesrcset="assets/img/uqda-1-800.webp 800w, assets/img/uqda-1-1600.webp 1600w" imagesizes="(min-width: 900px) 55vw, 100vw">
 
 <script type="application/ld+json">
@@ -346,6 +346,15 @@
       </article>
 
       <article class="tool reveal">
+        <div class="tool__head"><p class="tool__tag">Revit plugin · C# · Revit API · in development (about 50%)</p><h3>Faruk BIM Tools: BOQ Item (5D)</h3></div>
+        <dl class="tool__spec">
+          <dt>Problem</dt><dd>Revit categories don't match the bill of quantities: a ceiling bulkhead modelled as a wall belongs to the ceiling system, and one Revit schedule can't give tiles in m² and columns in m³.</dd>
+          <dt>What it does</dt><dd>Assigns each family type to a BOQ system from a preset list, numbers it as FacilityCode.Discipline.BOQ_Code.Sequence and exports the schedule straight to Excel with a summary and the quantities in each item's own unit.</dd>
+          <dt>Impact</dt><dd>Quantities come out of the model already sorted by BOQ system and in the right units, ready for 5D cost work. Already in use while it is being finished.</dd>
+        </dl>
+      </article>
+
+      <article class="tool reveal">
         <div class="tool__head"><p class="tool__tag">Navisworks Manage plugin · C# · AI-assisted · free download</p><h3>Faruk ClashReport 6000inator: clash report export</h3></div>
         <dl class="tool__spec">
           <dt>Problem</dt><dd>Navisworks' default clash report is hard to read for reviewers outside the BIM team.</dd>
@@ -417,8 +426,8 @@
       <article class="dl-card">
         <p class="tool__tag">Revit</p>
         <h4><button class="dl-card__open" type="button" data-tools="revit">Revit plugins</button></h4>
-        <p>Add-ins (C#, Revit API) for worksharing and for checking the building envelope for thermal bridges.</p>
-        <p class="dl-card__count">Syncinator 6000 and Thermal Bridge Checker (beta) · <strong>free download</strong></p>
+        <p>Add-ins (C#, Revit API) for worksharing, checking the building envelope for thermal bridges and, in development, BOQ coding and quantities.</p>
+        <p class="dl-card__count">Syncinator 6000 and Thermal Bridge Checker (beta) · <strong>free download</strong>; BOQ Item (5D) in development</p>
         <button class="btn" type="button" data-tools="revit">View Revit plugins</button>
       </article>
       <article class="dl-card">
@@ -611,8 +620,8 @@
   </div>
 </dialog>
 
-<script src="assets/js/tools.js?v=20261201-3" defer></script>
-<script src="assets/js/projects.js?v=20261201-3" defer></script>
-<script src="assets/js/main.js?v=20261201-3" defer></script>
+<script src="assets/js/tools.js?v=20261202-1" defer></script>
+<script src="assets/js/projects.js?v=20261202-1" defer></script>
+<script src="assets/js/main.js?v=20261202-1" defer></script>
 </body>
 </html>

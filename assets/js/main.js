@@ -315,7 +315,7 @@ function setupToolsCatalogue() {
       var incl = t.status === 'included';
       return '<li class="tm__item' + (ready ? ' is-ready' : '') + (incl ? ' is-included' : '') + '">' +
         '<div class="tm__row"><h3>' + esc(t.name) + (t.version ? ' <span class="tm__ver">v' + esc(t.version) + '</span>' : '') + '</h3>' +
-        '<span class="tm__badge' + (ready ? ' tm__badge--ok' : '') + '">' + (ready ? 'Free download' : incl ? 'In the installer' : 'Coming soon') + '</span></div>' +
+        '<span class="tm__badge' + (ready ? ' tm__badge--ok' : '') + '">' + (ready ? 'Free download' : incl ? 'In the installer' : t.status === 'dev' ? 'In development' : 'Coming soon') + '</span></div>' +
         '<p>' + esc(t.desc) + '</p>' +
         (t.steps && t.steps.length ? '<p class="tm__steps-title">How it works</p><ol class="tm__steps">' + t.steps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' : '') +
         (t.imgs || (t.img ? [{ src: t.img, alt: t.imgAlt }] : [])).map(function (m) {

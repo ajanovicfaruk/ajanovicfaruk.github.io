@@ -218,7 +218,7 @@ window.PROJECTS = {
       ["Role", "Senior Architect / Designer"],
       ["Stages", "Concept → Schematic Design"],
       ["Company", "Studio I, Sarajevo"],
-      ["Year", "2023"],
+      ["Year", "2024 – 2025"],
       ["Software", "Revit, SketchUp, AutoCAD, Photoshop"]
     ],
     desc: "A high-end residential development in Abu Dhabi: upscale 2- to 4-bedroom apartments with rental units over basement parking, 5 levels and rooftop amenities including a gym, taken from concept through schematic design.",

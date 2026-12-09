@@ -1,6 +1,6 @@
 # Faruk Ajanović — portfolio & CV site
 
-Live at **https://zobimaru91.github.io/** (once GitHub Pages is on).
+Live at **ajanovicfaruk.github.io** (once GitHub Pages is on).
 Plain HTML, CSS and a little vanilla JS. No framework, no build step: edit a file, commit, push, and the site updates in about a minute.
 
 ## What's where

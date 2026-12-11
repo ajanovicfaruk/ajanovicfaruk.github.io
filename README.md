@@ -50,7 +50,7 @@ Everything still missing is marked in **yellow with a dashed border** on the pag
 
 Clicking a project card opens a pop-up. Its content lives in `assets/js/projects.js`: one entry per project, keyed by the card's `data-project="..."` id, with `title`, `images` (names in `assets/img`, without `-800.webp`/`-1600.webp`), `meta`, `desc` and `bullets`. Text in `[square brackets]` shows as a yellow placeholder. To add renders, generate them with `site_images.py` (below) and add their names to the project's `images` list.
 
-Each project also has its own link to share, e.g. `https://zobimaru91.github.io/#project-uqda` opens Al Uqda directly. Ids: `uqda`, `ssdl`, `ose`, `ghaf`, `pja`, `cpk`, `amaala`, `khalifa`, `meryam`, `bjelasnica`, `breka`, `vrace`.
+Each project also has its own link to share, e.g. `https://ajanovicfaruk.github.io/#project-uqda` opens Al Uqda directly. Ids: `uqda`, `ssdl`, `ose`, `ghaf`, `pja`, `cpk`, `amaala`, `khalifa`, `meryam`, `bjelasnica`, `breka`, `vrace`.
 
 ### Adding an image
 
@@ -98,11 +98,11 @@ The download is a copy of the master CV PDF. When the CV changes, copy the new P
 1. Buy a domain (e.g. `farukajanovic.com`) from any registrar.
 2. In the repo on GitHub: **Settings → Pages → Custom domain**, enter `www.farukajanovic.com`, Save. GitHub creates a `CNAME` file in the repo. Pull it (`git pull`) so your local copy has it too.
 3. At your registrar's DNS settings:
-   - `CNAME` record: `www` → `zobimaru91.github.io`
+   - `CNAME` record: `www` → `ajanovicfaruk.github.io`
    - Four `A` records for the bare domain (`@`): `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
    - Optional IPv6 `AAAA` records for `@`: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
 4. Wait for DNS (minutes to a few hours), then tick **Enforce HTTPS** in Settings → Pages.
 5. Recommended: verify the domain in your GitHub account settings (**Settings → Pages → Add a domain**) so nobody else can claim it.
-6. In `index.html`, `robots.txt` and `sitemap.xml`, replace `https://zobimaru91.github.io/` with your new address (canonical link, `og:url`, `og:image`, JSON-LD).
+6. In `index.html`, `robots.txt` and `sitemap.xml`, replace `https://ajanovicfaruk.github.io/` with your new address (canonical link, `og:url`, `og:image`, JSON-LD).
 
 Check GitHub's current docs ("Managing a custom domain for your GitHub Pages site") before you set it up, in case the IP addresses change.

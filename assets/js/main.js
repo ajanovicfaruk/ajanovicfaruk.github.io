@@ -69,7 +69,7 @@
 
 // ---------- Project pop-up: gallery + full description ----------
 // Opens on click/tap of any [data-project] card; content comes from window.PROJECTS (projects.js).
-// Deep link: https://zobimaru91.github.io/#project-uqda opens that project directly.
+// Deep link: https://ajanovicfaruk.github.io/#project-uqda opens that project directly.
 function setupProjectModal() {
   var data = window.PROJECTS;
   var dlg = document.getElementById('project-modal');
